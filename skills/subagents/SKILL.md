@@ -56,22 +56,15 @@ Each role has a tier, and the tier sets the model:
 | Scout, Checker, Implementer | mid |
 | Engineer, Investigator, Reviewer | large |
 
-Two providers' families, as examples of the mapping:
-
-| Tier | Claude | OpenAI |
-| --- | --- | --- |
-| small | Haiku | Luna |
-| mid | Sonnet | Sol |
-| large | Opus | Sol |
+On Claude, small is Haiku, mid is Sonnet and large is Opus.
 
 - **Newest in the tier.** Read the spawn tool's models and take the newest one in the tier; never an older one that is still listed, the tool's default, or the first entry.
 - **Unknown provider or missing tier.** Sort the models the tool offers into small, mid and large by what the provider says of their size or cost. When a role's tier is not offered, use the next larger one; when there is none, the largest offered, and say so. When the spawn tool cannot set a model at all, spawn anyway and say so.
-- **Your session's provider.** Subagents run on the provider your session runs on, except the Reviewer.
-- **The Reviewer crosses over.** It runs on another provider from the one that did the work, so its verdict is independent. When the environment cannot spawn on another provider, it runs on the same one, and you say so. Reach another provider only through a tool built for subagents on it, never by shelling out to a CLI (`codex exec`, `claude -p`).
-- **Frontier only on request.** A tier above large (such as Fable or Astra) runs a subagent only when the user asks for one on that work.
+- **Your session's provider.** Every subagent runs on the provider your session runs on, the Reviewer too: its verdict is independent because it starts from a fresh context, with no hint of yours. Use another provider only when the user asks for one on that work, through a tool built for subagents on it, never by shelling out to a CLI (`codex exec`, `claude -p`).
+- **Frontier only on request.** A tier above large (such as Fable) runs a subagent only when the user asks for one on that work.
 - **Effort.** Where the spawn tool takes an effort setting, follow the session's effort policy, from the harness or the user. Without one, leave the tool's default for every role.
-- **Never above your session.** When your session runs on a mid-size model (such as Sonnet), roles that call for a larger one run at mid size, and you say so ("the Reviewer ran at mid size, capped at this session's"). A small session (such as Haiku or Luna) runs everything at small size.
-- **A failed run is reclassified.** When a run fails your check, sharpen the prompt first. When a sound prompt fails twice, the work met another role's criteria: rerun it under that role. When that role runs the same model (Sol covers both mid and large roles), rerun it on another provider, or do the work yourself. A retry never moves to a smaller model.
+- **Never above your session.** When your session runs on a mid-size model (such as Sonnet), roles that call for a larger one run at mid size, and you say so ("the Reviewer ran at mid size, capped at this session's"). A small session (such as Haiku) runs everything at small size.
+- **A failed run is reclassified.** When a run fails your check, sharpen the prompt first. When a sound prompt fails twice, the work met another role's criteria: rerun it under that role. When that role runs the same model (one model covers both tiers, or your session caps both at mid size), do the work yourself. A retry never moves to a smaller model.
 - **Configured models win.** Leave the model unset for an agent type whose definition sets one (such as `model:` in `.claude/agents/*.md`), one the user configured, or where the harness's rules say not to set it. Otherwise set it whenever the tool and session allow: unset usually means your session's model, which skips the role.
 
 ## Split the work
@@ -81,7 +74,7 @@ Two providers' families, as examples of the mapping:
 
 ## Spawn
 
-- **Know your tools first.** Before you pick roles, see which spawn tools the session offers: the native subagent tool, any delegate tool the harness adds, and whether one reaches another provider for the Reviewer. Use each the way the harness's own instructions say.
+- **Know your tools first.** Before you pick roles, see which spawn tools the session offers: the native subagent tool and any delegate tool the harness adds. Use each the way the harness's own instructions say.
 - **Task list before spawning.** With more than one agent, create one task per workstream, naming its role, before the first spawn, and mark each as its agent reports. Use the session's task-list tool (`TaskCreate` in Claude Code); when it is deferred, load it first. Without one, list the workstreams in one line each.
 
   Wrong: the skill loads, and two Scouts start in the next message with the task list empty.

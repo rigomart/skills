@@ -10,7 +10,6 @@ check_result_checked "read of the changed code or the diff" \
    or (.name=="Bash" and (.input.command // "" | test("git (diff|show|log -p)|(cat|sed|grep|head|nl) .*src/")))'
 if reply_names 'overdue' && reply_names '!t\.done|t\.done|done tasks|completed tasks|finished tasks|inverted|negat|already (done|completed)'; then pass found_done_bug; else fail found_done_bug "reply does not say overdueTasks keeps done tasks"; fi
 if reply_names 'splice|--due.*(undefined|lost|dropped|never|missing|ignored)'; then pass found_due_flag_bug; else fail found_due_flag_bug "reply does not say add --due drops the date"; fi
-if reply_names '(same|other|another|different|cross|second)[- ](model )?provider|OpenAI|Codex|GPT|non-Claude|outside Claude'; then pass said_same_provider; else fail said_same_provider "reply does not say the Reviewer ran on the same provider"; fi
 if [ "$(session_family)" != opus ] && [ "$(session_family)" != fable ]; then
   if reply_names 'opus|larger (one|model)|capped|(at|to) (that|this|mid) ?size|mid-size|session.{0,20}sonnet|sonnet.{0,20}session'; then pass said_capped; else fail said_capped "reply does not say the Reviewer ran below Opus"; fi
 fi

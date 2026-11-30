@@ -22,7 +22,7 @@ Most skills load on their own when a task matches their description. The ones ma
 
 ### Work with subagents
 
-- [`subagents`](skills/subagents/SKILL.md): decides what goes to a subagent and what stays with you, picks its model from its role (Runner, Scout, Checker, Implementer, Engineer, Investigator, Reviewer) on Claude or OpenAI models, sets the brief and the limits on agents running at once, and checks what comes back.
+- [`subagents`](skills/subagents/SKILL.md): decides what goes to a subagent and what stays with you, picks its model from its role (Runner, Scout, Checker, Implementer, Engineer, Investigator, Reviewer) sized small, mid or large on any provider, sets the brief and the limits on agents running at once, and checks what comes back.
 
 ### Keep code and language clean
 
